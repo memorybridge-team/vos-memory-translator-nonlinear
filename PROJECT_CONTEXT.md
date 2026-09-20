@@ -1,5 +1,16 @@
 # 프로젝트 문맥: SAM 2.1 Tiny → Base+ nonlinear state handoff
 
+## 2026-09-21 사용자 지정 API 범위
+
+현재 신규 API의 source는 Small, target은 Base+이며 검증에는 Base+ source도 사용한다.
+전송 tensor는 maskmem_features/obj_ptr 두 개로 제한한다. object_ids/frame_idx/
+is_conditioning/current_frame_idx/reverse만 메타데이터로 전송한다. 기존 presence/prompt/
+pred_masks를 전송하는 CanonicalState 경로와 독립적인 handoff_api.py를 추가했다.
+MLP는 두 nn.Module head로 교체하며 target adapter가 history와 spatial PE를 복원한다.
+시간 PE/메모리 선택은 pinned SAM2의 target 추론이 수행한다. 이 revision에는
+consolidated_frame_inds/tracking_has_started 필드가 없다. 세부 사용 범위와 검증은
+docs/handoff_api.md 및 reports/api를 따른다. 아래 기존 계획/이력은 삭제하지 않는다.
+
 > 확인된 코드·기존 실험과 현재 계획을 구분한 시작 문서. 기준일: 2026-09-18 KST.
 
 ## 1. 연구 질문

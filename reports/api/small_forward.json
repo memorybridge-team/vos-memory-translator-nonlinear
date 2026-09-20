@@ -1,0 +1,24 @@
+{
+  "source": "small",
+  "target": "base_plus",
+  "reverse": false,
+  "seed": 7,
+  "upstream_sha": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "wire_bytes": 1053021,
+  "frames": [
+    2
+  ],
+  "translator": "identity",
+  "note": "Synthetic checkpoint smoke, not segmentation benchmark",
+  "device": "cpu",
+  "target_feature_frames": [
+    2
+  ],
+  "torch_version": "2.13.0",
+  "checkpoint_sha256": {
+    "small": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+    "base_plus": "a2345aede8715ab1d5d31b4a509fb160c5a4af1970f199d9054ccfb746c004c5"
+  },
+  "code_head": "71cf2d4d1c77eab01542a133c496bfb4a6df0841",
+  "working_tree_dirty": true
+}
