@@ -11,8 +11,36 @@ CPU / PyTorch 2.13.0 / seed 7 / 고정 SAM2 SHA와 checkpoint SHA256은 각 JSON
 | Small→Base+, 예시 미학습 MLP, reverse | target frame 0 추론 성공 |
 | unittest 5개 | wire 필드/거부 규칙, MLP gradient, 실제 SAM2 제어 흐름, 다중 객체, 방향, 재개, 실패시 원본 보존 통과 |
 
+## DAVIS 실제 영상 Base+→Base+ 검사
+
+`motocross-jump` 40프레임의 객체 1·2를 첫 GT mask로 등록하고 frame 20에서
+Identity API로 전환했다. frame 21–39 전체를 native continuation과 비교했다.
+
+| 검사 | 결과 |
+|---|---|
+| Wire의 maskmem_features/obj_ptr | 전 record bitwise 일치 |
+| 전환 시 42개 객체별 history record | memory/pointer/target 재생성 PE bitwise 일치 |
+| 객체 등록부·frame kind·frames_tracked | 일치 |
+| 후속 19프레임 output logits | 전 프레임 bitwise 일치, 최대 절대 오차 0 |
+| 후속 binary masks | 전 픽셀 일치, agreement 1.0 |
+| 새로 생성된 38개 객체별 record | memory/PE/pointer/mask/score 모두 bitwise 일치 |
+| source 전체 inference_state | 불일치(설계대로 prompt, 과거 pred_masks/score, cache/runtime 필드 미전송) |
+
+따라서 고정 모델·방향에서 **continuation에 필요한 상태와 결과는 이 사례에서 100% 유지**됐다.
+반면 source inference_state 전체를 복제하는 API는 아니다. 상세 수치와 provenance는
+`davis_motocross_jump_base_roundtrip.json`에 있다. 실행은 다음과 같다.
+
+```bash
+PYTHONPATH=src ../sam2/.venv/bin/python scripts/evaluate_davis_api_roundtrip.py \
+  --sam2-repo ../sam2 \
+  --checkpoint ../sam2/checkpoints/sam2.1_hiera_base_plus.pt \
+  --davis-root ../test_benchmark/data/public_video_candidates/davis2017_official_10/DAVIS \
+  --sequence motocross-jump --switch-frame 20 --device cpu \
+  --output reports/api/davis_motocross_jump_base_roundtrip.json
+```
+
 neural checkpoint smoke와 unittest의 neural test double 범위를 구별한다.
-실제 checkpoint 검사는 단일 객체·짧은 합성 영상이며 데이터셋 정확도/학습 성공을 뜻하지 않는다.
+위 합성 checkpoint 검사는 단일 객체·짧은 영상이며 데이터셋 정확도/학습 성공을 뜻하지 않는다.
 역방향 frame 0 비교는 native/source와 injected/target 모두 같은 경계 adapter를 사용한다.
 Base+ forward와 Small reverse JSON은 backbone 계측을 추가하기 전 실행이다.
 

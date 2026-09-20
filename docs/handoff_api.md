@@ -97,3 +97,19 @@ PYTHONPATH=src ../sam2/.venv/bin/python scripts/smoke_handoff_api.py \
 `--reverse`로 역방향, `--source small`로 Small→Base+, `--head example_mlp`로
 미학습 예시 MLP 연결을 검사한다. checkpoint smoke는 생성된 3-frame 영상이며
 실제 데이터셋 성능 검증이 아니다. Base+→Base+ Identity는 native mask/logit 일치도도 검사한다.
+
+실제 DAVIS 단일 영상의 전체 future continuation 검사는 다음 명령으로 실행한다.
+
+```bash
+PYTHONPATH=src ../sam2/.venv/bin/python scripts/evaluate_davis_api_roundtrip.py \
+  --sam2-repo ../sam2 \
+  --checkpoint ../sam2/checkpoints/sam2.1_hiera_base_plus.pt \
+  --davis-root ../test_benchmark/data/public_video_candidates/davis2017_official_10/DAVIS \
+  --sequence motocross-jump --switch-frame 20 --device cpu \
+  --output reports/api/davis_motocross_jump_base_roundtrip.json
+```
+
+2026-09-21 실행에서 두 객체의 frame 21–39 logits와 binary mask, 새 memory record가
+모두 native와 bitwise 일치했다. 이 결과는 continuation state의 동일성을 보이며,
+의도적으로 전송하지 않는 prompt/과거 mask/score/cache를 포함한 전체 inference_state
+dictionary의 동일성을 뜻하지 않는다.

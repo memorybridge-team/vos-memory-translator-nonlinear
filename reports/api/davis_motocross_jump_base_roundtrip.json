@@ -1,0 +1,3049 @@
+{
+  "schema_version": "cmmt.davis_api_roundtrip.v1",
+  "scope": "one DAVIS sequence; Base+ to Base+ Identity API",
+  "sequence": "motocross-jump",
+  "frame_count": 40,
+  "object_ids": [
+    1,
+    2
+  ],
+  "switch_frame": 20,
+  "future_frames": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "wire_bytes": 22087207,
+  "wire_transferred_tensors_bitwise_equal": true,
+  "handoff_state": {
+    "object_ids_equal": true,
+    "obj_id_to_idx_equal": true,
+    "frames_tracked_equal": true,
+    "records": [
+      {
+        "object_id": 1,
+        "kind": "cond_frame_outputs",
+        "frame": 0,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 1,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 2,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 3,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 4,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 5,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 6,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 7,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 8,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 9,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 10,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 11,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 12,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 13,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 14,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 15,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 16,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 17,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 18,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 19,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 20,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "cond_frame_outputs",
+        "frame": 0,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 1,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 2,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 3,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 4,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 5,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 6,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 7,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 8,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 9,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 10,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 11,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 12,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 13,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 14,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 15,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 16,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 17,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 18,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 19,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 20,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "source_only_fields": [
+          "object_score_logits",
+          "pred_masks"
+        ]
+      }
+    ],
+    "continuation_inputs_bitwise_equal": true,
+    "full_inference_state_equal": false,
+    "full_state_difference_reason": "The minimal API intentionally omits prompt inputs, pred_masks, object_score_logits, caches, images, and runtime-owned fields."
+  },
+  "future_inference": {
+    "frames": [
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 21,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 22,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 23,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 24,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 25,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 26,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 27,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 28,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 29,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 30,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 31,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 32,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 33,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 34,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 35,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 36,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 37,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 38,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      },
+      {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "mse": 0.0,
+        "frame": 39,
+        "binary_equal": true,
+        "binary_agreement": 1.0
+      }
+    ],
+    "all_logits_bitwise_equal": true,
+    "all_binary_masks_equal": true,
+    "max_abs_error": 0.0,
+    "mean_binary_agreement": 1.0
+  },
+  "future_generated_history": {
+    "records": [
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 21,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 22,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 23,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 24,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 25,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 26,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 27,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 28,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 29,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 30,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 31,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 32,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 33,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 34,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 35,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 36,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 37,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 38,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 1,
+        "kind": "non_cond_frame_outputs",
+        "frame": 39,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 21,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 22,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 23,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 24,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 25,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 26,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 27,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 28,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 29,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 30,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 31,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 32,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 33,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 34,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 35,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 36,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 37,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 38,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      },
+      {
+        "object_id": 2,
+        "kind": "non_cond_frame_outputs",
+        "frame": 39,
+        "maskmem_features": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "obj_ptr": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "pred_masks": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "object_score_logits": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        },
+        "maskmem_pos_enc": {
+          "shape_equal": true,
+          "dtype_equal": true,
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "mse": 0.0
+        }
+      }
+    ],
+    "all_future_record_tensors_bitwise_equal": true
+  },
+  "verdict": {
+    "continuation_state_preserved_100_percent": true,
+    "full_source_inference_state_preserved_100_percent": false
+  },
+  "limitations": [
+    "Single DAVIS sequence and one switch point.",
+    "CPU deterministic run with identical Base+ checkpoint and Identity heads.",
+    "The API intentionally excludes fields needed for historical prompt correction."
+  ],
+  "provenance": {
+    "seed": 7,
+    "device": "cpu",
+    "torch_version": "2.13.0",
+    "upstream_sha": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "checkpoint": "sam2/checkpoints/sam2.1_hiera_base_plus.pt",
+    "checkpoint_sha256": "a2345aede8715ab1d5d31b4a509fb160c5a4af1970f199d9054ccfb746c004c5",
+    "dataset_root": "test_benchmark/data/public_video_candidates/davis2017_official_10/DAVIS",
+    "video_directory": "test_benchmark/data/public_video_candidates/davis2017_official_10/DAVIS/JPEGImages/480p/motocross-jump",
+    "code_head": "15d0c82eae69f4e3e32c9ec4047c63f95ac414a3",
+    "working_tree_dirty": true,
+    "elapsed_seconds": 213.65989370900206
+  }
+}
