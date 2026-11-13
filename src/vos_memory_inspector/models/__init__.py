@@ -6,7 +6,7 @@ from typing import Any
 __all__ = [
     "ResidualMLPStateTranslator", "TransformerStateTranslator",
     "StitchedStateTranslator", "TranslatorConfig", "SAM21_MEMORY_SPEC",
-    "build_translator",
+    "build_translator", "MaskConditionedTransformerTranslator",
 ]
 
 _EXPORTS = {
@@ -16,6 +16,7 @@ _EXPORTS = {
     "TranslatorConfig": ("._stitched", "TranslatorConfig"),
     "SAM21_MEMORY_SPEC": ("._stitched", "SAM21_MEMORY_SPEC"),
     "build_translator": (".registry", "build_translator"),
+    "MaskConditionedTransformerTranslator": (".mask_conditioned", "MaskConditionedTransformerTranslator"),
 }
 
 
