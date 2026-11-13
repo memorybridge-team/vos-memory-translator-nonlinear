@@ -16,6 +16,15 @@ def load_learned_translator(path: Path, name: str) -> Any:
     if name == "ridge":
         from .state_training.ridge import load_ridge, StreamingRidgeTranslator
         return StreamingRidgeTranslator(load_ridge(path)).eval()
+    if name == "contrast_gain":
+        # A trained translator plus fixed per-channel gains (models/contrast_gain.py).
+        from .models.contrast_gain import ContrastGainTranslator
+
+        artifact = torch.load(path, map_location="cpu", weights_only=True)
+        payload = artifact.get(name) if isinstance(artifact, dict) else None
+        if not isinstance(payload, dict):
+            raise ValueError(f"translator artifact does not contain a {name} payload")
+        return ContrastGainTranslator.from_payload(payload).eval()
     if name == "mask_transformer":
         # Needs source masks per record, so it is not one of the trainer's models.
         from .models.mask_conditioned import MaskConditionedTransformerTranslator

@@ -7,6 +7,8 @@ Extra sources, resolved per case:
              encoder saw). Pointers come from POINTER_SOURCE (default ftt). ORACLE: needs past RGB.
   reself     the same with Base+'s own masks; must reproduce the target records (sanity check only).
   ftsc       ftt + per-channel moment matching from GAINS_PATH.
+  promote:<spec>  assemble <spec>, then mark Small's latest visible recent record (presence logit > 0) as a
+             conditioning record, so Base+ keeps it for the rest of the video (RGB-free analogue of OLV's anchor).
   model:<k>  a translator from env MODEL_<K>_PATH (kind MODEL_<K>_KIND, default transformer); if it needs Small's
              masks (attribute `needs_masks`), they are passed in.
 Output goes to $STRUCT_OUT/<tag>/cases (never into the design-review folder).
@@ -153,6 +155,18 @@ class StructSources(Sources):
         return super().resolve(name, s, t)
 
 
+def promote(canonical, s):
+    """Latest non-conditioning record with a visible object in the source becomes a conditioning record."""
+    from dataclasses import replace
+    cond = canonical.is_conditioning.clone()
+    order = sorted(range(cond.shape[2]), key=lambda k: -int(s.frame_indices[0, 0, k]))
+    for k in order:
+        if bool(s.validity[0, 0, k]) and not bool(cond[0, 0, k]) and float(s.presence_logits[0, 0, k].max()) > 0:
+            cond[0, 0, k] = True
+            return replace(canonical, is_conditioning=cond).validate(), int(s.frame_indices[0, 0, k])
+    return canonical, None
+
+
 def low_res_masks(state, inputs):
     """Small's stored pred_masks per record (256x256 logits, kept by SAM 2 beside the record) and its object score."""
     masks, scores = [], []
@@ -169,7 +183,7 @@ def run_case(args, video, name, obj, start, end, path, fractions, methods, sourc
     for fraction in fractions:
         frame = min(max(start + round(fraction * (end - start)), start + 1), end - 1)
         points[str(round(fraction * 100))] = frame
-    need = {p for spec in methods.values() for p in spec}
+    need = {p.removeprefix('promote:') for spec in methods.values() for p in spec}
     small_scores, source_states, _, small_inputs = rollout(small, video, obj, start, end, set(points.values()), metrics)
     base_scores, target_states, _, base_inputs = rollout(base, video, obj, start, end, set(points.values()), metrics)
     result = dict(dataset=args.dataset, video=name, object=obj, start=start, end=end, switches={})
@@ -188,7 +202,14 @@ def run_case(args, video, name, obj, start, end, path, fractions, methods, sourc
         if any(p.startswith('model:') for p in need):
             sources.extra['small_masks'], sources.extra['small_scores'] = low_res_masks(s, small_inputs[switch])
         with torch.inference_mode(), torch.autocast('cuda', enabled=False):
-            canonicals = [(m, assemble(m, spec, sources, s, t), []) for m, spec in methods.items()]
+            canonicals = []
+            for m, spec in methods.items():
+                if spec[0].startswith('promote:'):
+                    c, frame_p = promote(assemble(m, tuple(x.removeprefix('promote:') for x in spec), sources, s, t), s)
+                    check[m + '_promoted'] = frame_p
+                    canonicals.append((m, c, []))
+                else:
+                    canonicals.append((m, assemble(m, spec, sources, s, t), []))
         scored = U.continuations(base, video, canonicals, switch, obj, end, metrics)
         frames = list(range(switch + 1, end + 1))
         row = dict(switch=switch, small=U.summarize(small_scores, frames), base=U.summarize(base_scores, frames), check=check)
