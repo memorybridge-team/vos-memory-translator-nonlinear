@@ -42,7 +42,7 @@ prepare() (
     local dir="$root/$1"
     local -a args=(--index "$dir/index.json" --config "$config")
     exec 9>"$dir/.prepare.lock"
-    flock -n 9
+    flock 9
     if [[ ! -s "$dir/data-preflight.json" ]] || ! preflight_field "$dir/data-preflight.json" full_data_ready; then
         local status=0
         "$python" -m "$cli" preflight "${args[@]}" --world-size "$world" \
