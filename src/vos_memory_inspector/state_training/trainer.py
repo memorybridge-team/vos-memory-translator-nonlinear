@@ -173,10 +173,8 @@ def train(index, config, name, output, *, options=None, ridge_path=None, device=
             scheduler.load_state_dict(checkpoint['scheduler'])
             early.load_state_dict(checkpoint['early'])
             history, step, start = checkpoint['history'], checkpoint['step'], checkpoint['epoch']
-            if config.max_epochs <= start:
-                raise ValueError('max_epochs must exceed the completed checkpoint epoch')
-            if early.last_epoch > early.min_epochs and early.bad_checks >= early.checks:
-                raise ValueError('checkpoint has already early-stopped; policy is not reset')
+            if config.max_epochs < start:
+                raise ValueError('max_epochs must cover the completed checkpoint epoch')
             best_loss, best_payload, best_epoch = checkpoint['best_loss'], checkpoint['best_model'], checkpoint['best_epoch']
         tensor_model = TensorModel(model)
         ddp = DistributedDataParallel(tensor_model, device_ids=[device.index] if device.type == 'cuda' else None,
@@ -282,6 +280,9 @@ def train(index, config, name, output, *, options=None, ridge_path=None, device=
             raise ValueError('no completed epoch or checkpoint')
         model.load_state_dict(restore_model(name, best_payload).state_dict(), strict=True)
         model.eval()
+        _rank_zero(lambda: save_json(output / 'COMPLETE.json', dict(epoch=history[-1]['epoch'],
+                   selected_epoch=best_epoch, stop_reason='early_stop' if early.bad_checks >= early.checks
+                   else 'max_epochs')), rank, world)
         return model, history
     finally:
         if rank == 0:

@@ -65,7 +65,7 @@ train() {
     local dir="$root/$1"
     local -a resume=()
     preflight_field "$dir/launch-preflight.json" launch_ready
-    if [[ -s "$dir/train/paired_translators.pt" && -s "$dir/train/training_report.json" ]]; then
+    if [[ -s "$dir/train/COMPLETE.json" ]]; then
         echo "Training already complete for $1"
         return
     fi
