@@ -1,9 +1,8 @@
 """Readiness means full indexed data verified, never a successful sample run."""
 from dataclasses import dataclass
 import math
-from pathlib import Path
 
-from .data import load_pair, resident_bytes, file_stamp, sidecar_hash
+from .data import check_sidecars, entry_available, load_pair, paired_stamp, resident_bytes
 from .storage import digest
 
 REPORT_SCHEMA = 'cmmt.state_training_preflight.v2'
@@ -18,7 +17,7 @@ def inspect(index, config, *, sample_cases=None):
     config.validate()
     missing, available, failures = [], [], []
     for entry in index.entries:
-        if not Path(entry['path']).is_file() or not Path(entry['path'] + '.sha256').is_file():
+        if not entry_available(entry):
             missing.append(dict(case_id=entry['case']['case_id'], path=entry['path']))
         else:
             available.append(entry)
@@ -172,16 +171,16 @@ def validate_readiness(index, report, *, roles=('train', 'validation'), allow_sa
     for entry in index.entries:
         receipt = files[entry['case']['case_id']]
         stamp = receipt['stamp']
-        if receipt['sha256'] != entry['sha256'] or len(stamp) != 2 or any(
+        expected_fields = 20 if 'state_files' in entry else 2
+        if receipt['sha256'] != entry['sha256'] or len(stamp) != expected_fields or any(
             not isinstance(value, int) or value < 0 for value in stamp
         ):
             raise ValueError('preflight file hash/stamp mismatch')
         if entry['case']['training_role'] not in roles:
             continue
         path = entry['path']
-        if file_stamp(path) != tuple(stamp) or Path(path + '.writer.lock').exists():
+        if paired_stamp(entry) != tuple(stamp):
             raise ValueError(f'file changed after preflight: {path}')
-        if sidecar_hash(path + '.sha256') != entry['sha256']:
-            raise ValueError(f'checksum sidecar changed after preflight: {path}')
+        check_sidecars(entry)
     bind_stamps(index, report)
     return ValidatedPreflight(index, report, tuple(roles))

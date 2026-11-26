@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 
-from .data import load_index
+from .data import entry_files, load_index
 from .determinism import configure_determinism, execution_profile
 from .policy import TrainConfig
 from .preflight import inspect, require_ready, validate_readiness
@@ -34,6 +34,10 @@ def _options(args):
 def parser():
     p = argparse.ArgumentParser(prog='cmmt-state-training')
     sub = p.add_subparsers(dest='command', required=True)
+    prepare = sub.add_parser('prepare-indexes', help='build the six official split state indexes')
+    prepare.add_argument('--index', type=Path, required=True, help='original Small to Base+ official index')
+    prepare.add_argument('--catalog', type=Path, required=True)
+    prepare.add_argument('--output', type=Path, required=True)
     for name in ('preflight', 'ridge-fit', 'train', 'cpu-smoke', 'evaluate'):
         cmd = sub.add_parser(name)
         cmd.add_argument('--index', type=Path, required=True)
@@ -49,6 +53,7 @@ def parser():
         if name == 'evaluate':
             cmd.add_argument('--model-artifact', type=Path, required=True)
         if name == 'preflight':
+            cmd.add_argument('--reuse-preflight', type=Path, help='reuse a complete verified file receipt')
             cmd.add_argument('--checkpoint', type=Path, help='optional epoch checkpoint to inspect for resume')
             cmd.add_argument('--world-size', type=int, default=1, help='planned training process count')
         if name in ('train', 'ridge-fit', 'evaluate'):
@@ -64,20 +69,30 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.command == 'prepare-indexes':
+        from .split_index import prepare_indexes
+        print(json.dumps(prepare_indexes(args.index, args.catalog, args.output)))
+        return 0
     config, name, options = _options(args)
     if args.command == 'preflight' and args.sample_cases is not None and args.sample_cases < 1:
         raise ValueError('--sample-cases must be positive')
     index = load_index(args.index, _json(args.root_map) if args.root_map else None,
                        allow_sample=getattr(args, 'sample_index', False))
     # Every command writes only derived artifacts outside original cache folders.
-    if any(args.output.resolve().is_relative_to(Path(e['path']).parent) for e in index.entries):
+    output = args.output.resolve()
+    if any(output.is_relative_to(path.parent) for e in index.entries for path, _ in entry_files(e)):
         raise ValueError('output must be outside cache roots')
     world = int(os.environ.get('WORLD_SIZE', '1'))
     if args.command != 'train' and world != 1:
         raise ValueError('use one process for preflight, ridge-fit and CPU smoke')
     if args.command == 'preflight':
         config.validate(args.world_size)
-        report = inspect(index, config, sample_cases=args.sample_cases)
+        if args.reuse_preflight:
+            if args.sample_cases is not None:
+                raise ValueError('--reuse-preflight requires a full verified receipt')
+            report = validate_readiness(index, _json(args.reuse_preflight)).report.copy()
+        else:
+            report = inspect(index, config, sample_cases=args.sample_cases)
         report['planned_world_size'] = args.world_size
         if args.ridge_init:
             ridge = load_ridge(args.ridge_init)

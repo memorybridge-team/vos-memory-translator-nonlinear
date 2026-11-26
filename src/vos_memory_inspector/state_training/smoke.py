@@ -2,7 +2,7 @@
 from pathlib import Path
 import torch
 
-from .data import load_pair
+from .data import entry_available, entry_files, load_pair
 from .preflight import inspect
 from .ridge import collect_statistics, load_ridge, SCHEMA
 from .statistics import solve
@@ -14,7 +14,8 @@ def cpu_smoke(index, config, name, output, *, options=None, ridge_path=None, sam
     if sample_cases < 1 or steps < 1:
         raise ValueError('positive sample cases/steps required')
     output = Path(output)
-    if any(output.resolve().is_relative_to(Path(e['path']).parent) for e in index.entries):
+    resolved = output.resolve()
+    if any(resolved.is_relative_to(path.parent) for e in index.entries for path, _ in entry_files(e)):
         raise ValueError('CPU smoke output must be outside original cache roots')
     if output.exists() and any(output.iterdir()):
         raise ValueError('CPU smoke output must be empty')
@@ -24,7 +25,7 @@ def cpu_smoke(index, config, name, output, *, options=None, ridge_path=None, sam
         raise ValueError(f"CPU sample verification failed: {report['invalid']}")
     groups = {}
     for e in index.role('train'):
-        if Path(e['path']).is_file() and Path(e['path'] + '.sha256').is_file():
+        if entry_available(e):
             groups.setdefault((e['case']['dataset'], e['case'].get('origin_paired_split')), []).append(e)
     selected = []
     for offset in range(max((len(g) for g in groups.values()), default=0)):

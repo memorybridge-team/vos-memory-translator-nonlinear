@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from collections import OrderedDict
 from dataclasses import dataclass
+import hashlib
 import io
 import itertools
 import json
@@ -11,11 +12,13 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 
 from ..state_schema import CanonicalState, StateSpec, validate_paired_state_contract
+from .split_index import MODEL_DIRECTIONS, SPLIT_SCHEMA, valid_checksum
 from .storage import digest, sha256
 from .usage import MemoryPolicy, record_usage
 
 OFFICIAL_SCHEMA = 'cmmt.official_state_training_index.v1'
 SAMPLE_SCHEMA = 'cmmt.state_training_sample_index.v1'
+LEGACY_DIRECTION = ('sam2.1-small', 'sam2.1-base-plus')
 
 
 def file_stamp(path):
@@ -34,16 +37,27 @@ class TrainingIndex:
         return [e for e in self.entries if e['case']['training_role'] == role]
 
 
-def load_index(path, root_map=None, *, allow_sample=False):
-    original = json.loads(Path(path).read_text())
-    schema = original.get('schema_version')
-    official = schema == OFFICIAL_SCHEMA
-    if not official and not (allow_sample and schema == SAMPLE_SCHEMA):
-        raise ValueError('official training index required; sample indexes need explicit sample mode')
+def read_index(path):
+    original = json.loads(Path(path).read_bytes())
+    if original.get('schema_version') == SPLIT_SCHEMA and 'content_sha256' not in original:
+        raise ValueError('split state index content hash is required')
     if 'content_sha256' in original:
         unsigned = {k: v for k, v in original.items() if k != 'content_sha256'}
         if digest(unsigned) != original['content_sha256']:
             raise ValueError('index content hash mismatch')
+    return original
+
+
+def load_index(path, root_map=None, *, allow_sample=False):
+    original = read_index(path)
+    schema = original.get('schema_version')
+    split = schema == SPLIT_SCHEMA
+    official = schema == OFFICIAL_SCHEMA or split
+    if not official and not (allow_sample and schema == SAMPLE_SCHEMA):
+        raise ValueError('official training index required; sample indexes need explicit sample mode')
+    direction = tuple(original.get('model_direction', ())) if split else LEGACY_DIRECTION
+    if direction not in MODEL_DIRECTIONS:
+        raise ValueError('invalid model direction in split index')
     if official and original.get('state') != 'tensor_validated':
         raise ValueError('official index is not tensor_validated')
     mappings = sorted([(Path(a), Path(b).resolve()) for a, b in (root_map or {}).items()],
@@ -70,13 +84,20 @@ def load_index(path, root_map=None, *, allow_sample=False):
             raise ValueError('invalid indexed record identities')
         if len(e.get('sha256', '')) != 64:
             raise ValueError('missing cache content hash')
-        p = Path(e['path'])
-        e['original_path'] = str(p)
-        for before, after in mappings:
-            if p.is_relative_to(before):
-                p = after / p.relative_to(before)
-                break
-        e['path'] = str(p.resolve())
+        if split:
+            refs = e['state_files']
+            if (len(refs) != 2 or any(not valid_checksum(ref['sha256']) or not Path(ref['path']).is_absolute()
+                                      for ref in refs)
+                    or digest(refs) != e['sha256'] or refs[0]['path'] == refs[1]['path']):
+                raise ValueError('invalid split state references')
+            e['state_files'] = [dict(ref, path=str(relocate(ref['path'], mappings))) for ref in refs]
+            e['path'] = e['state_files'][0]['path']
+            e['model_direction'] = direction
+        else:
+            if 'state_files' in e or 'model_direction' in e:
+                raise ValueError('split state references require a split index')
+            e['original_path'] = e['path']
+            e['path'] = str(relocate(e['path'], mappings).resolve())
         if e['path'] in paths:
             raise ValueError('duplicate cache path after root mapping')
         paths.add(e['path'])
@@ -92,7 +113,17 @@ def load_index(path, root_map=None, *, allow_sample=False):
             raise ValueError('synthetic data cannot be official training')
     identity = dict(index_sha256=sha256(path), content_sha256=original.get('content_sha256'),
                     official=official, cases=len(entries), records=sum(e['records'] for e in entries))
+    if split:
+        identity['model_direction'] = list(direction)
     return TrainingIndex(entries, identity, official, original.get('normalization'))
+
+
+def relocate(path, mappings):
+    path = Path(path)
+    for before, after in mappings:
+        if path.is_relative_to(before):
+            return after / path.relative_to(before)
+    return path
 
 
 def sidecar_hash(path):
@@ -103,24 +134,67 @@ def sidecar_hash(path):
     return fields[0] if fields else None
 
 
+def entry_files(entry):
+    if 'state_files' in entry:
+        return [(Path(ref['path']), ref['sha256']) for ref in entry['state_files']]
+    return [(Path(entry['path']), entry['sha256'])]
+
+
+def entry_available(entry):
+    return all(path.is_file() and Path(str(path) + '.sha256').is_file()
+               for path, _ in entry_files(entry))
+
+
+def paired_stamp(entry):
+    # Keep the original two-field receipt format for legacy pair archives.
+    if 'state_files' not in entry:
+        return file_stamp(entry['path'])
+    stamp = []
+    for path, _ in entry_files(entry):
+        for item in (path, Path(str(path) + '.sha256')):
+            status = item.stat()
+            stamp.extend((status.st_dev, status.st_ino, status.st_size, status.st_mtime_ns, status.st_ctime_ns))
+    return tuple(stamp)
+
+
+def check_sidecars(entry):
+    for path, checksum in entry_files(entry):
+        if Path(str(path) + '.writer.lock').exists():
+            raise ValueError(f'cache has active writer: {path}')
+        if sidecar_hash(str(path) + '.sha256') != checksum:
+            raise ValueError(f'cache checksum sidecar changed: {path}')
+
+
+def load_split_payload(entry, states):
+    alignment = entry['alignment']
+    source_id, target_id = entry['model_direction']
+    for state, model in zip(states, (source_id, target_id)):
+        if (state.get('schema_version') != 'cmmt.model_state.v1' or state.get('model_id') != model
+                or state.get('case_id') != entry['case']['case_id'] or state.get('alignment') != alignment):
+            raise ValueError('split state model, case, or prompt/frame identity mismatch')
+    return dict(schema_version='cmmt.prepared_handoff_case.v2',
+                source_canonical=states[0]['canonical_state'], target_canonical=states[1]['canonical_state'],
+                metadata=dict(cache_mode=alignment['memory_policy']['cache_mode'],
+                              source_model_id=source_id, target_model_id=target_id,
+                              video_id=alignment['video_id'], object_id=alignment['object_id']))
+
+
 def load_pair(entry, *, expected_stamp=None, expected_spec=None):
-    path = Path(entry['path'])
-    before = file_stamp(path)
+    before = paired_stamp(entry)
     if expected_stamp is None:
         expected_stamp = entry.get('verified_stamp')
     if expected_stamp is not None and before != expected_stamp:
         raise ValueError('cache changed since verification')
-    if Path(str(path) + '.writer.lock').exists():
-        raise ValueError('cache has active writer')
-    raw = path.read_bytes()
-    import hashlib
-    checksum = hashlib.sha256(raw).hexdigest()
-    sidecar = Path(str(path) + '.sha256')
-    if checksum != entry['sha256'] or sidecar_hash(sidecar) != checksum:
-        raise ValueError('cache checksum mismatch')
-    with torch.serialization.safe_globals([CanonicalState, StateSpec]):
-        value = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
-    if file_stamp(path) != before:
+    check_sidecars(entry)
+    values = []
+    for path, checksum in entry_files(entry):
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != checksum:
+            raise ValueError(f'cache checksum mismatch: {path}')
+        with torch.serialization.safe_globals([CanonicalState, StateSpec]):
+            values.append(torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True))
+    value = load_split_payload(entry, values) if 'state_files' in entry else values[0]
+    if paired_stamp(entry) != before:
         raise ValueError('cache changed during read')
     if not isinstance(value, dict) or value.get('schema_version') != 'cmmt.prepared_handoff_case.v2':
         raise ValueError('v2 prepared handoff cache required')
@@ -140,7 +214,7 @@ def load_pair(entry, *, expected_stamp=None, expected_spec=None):
                 raise ValueError('nonfinite valid record')
     if md.get('cache_mode') != 'state_only':
         raise ValueError('state_only cache required')
-    if (md.get('source_model_id'), md.get('target_model_id')) != ('sam2.1-small', 'sam2.1-base-plus'):
+    if (md.get('source_model_id'), md.get('target_model_id')) != entry.get('model_direction', LEGACY_DIRECTION):
         raise ValueError('cache model direction mismatch')
     if torch.nonzero(valid).tolist() != entry['valid_indices']:
         raise ValueError('index validity mismatch')
@@ -189,11 +263,9 @@ class RecordDataset(Dataset):
     def obtain(self, entry):
         path = entry['path']
         if path in self.cache:
-            if file_stamp(path) != self.stamps[path] or Path(path + '.writer.lock').exists():
-                raise ValueError('cached file changed or has active writer')
-            sidecar = Path(path + '.sha256')
-            if sidecar_hash(sidecar) != entry['sha256']:
-                raise ValueError('cache sidecar changed')
+            if paired_stamp(entry) != self.stamps[path]:
+                raise ValueError('cached file changed')
+            check_sidecars(entry)
             value, size = self.cache.pop(path)
             self.cache[path] = (value, size)
             return value

@@ -6,6 +6,30 @@ PyTorch 2.4 이상이 필요하다. 검증 환경은 SAM2에 설치된 PyTorch�
 `PYTHONPATH=src python -m vos_memory_inspector.state_training.cli`로 같은 CLI를 실행한다.
 RGB·mask는 상태 학습에 필요하지 않다. J&F 평가에는 별도 영상·주석과 predictor 실행이 필요하다.
 
+## gpu-server에서 6방향 학습
+
+`/workspace/states/indexes/catalog.json`과 기존 공식 인덱스로 네 모델의 공통 case를 연결한다.
+각 방향은 학습 22,644 case와 검증 714 case를 사용한다. Tiny와 Large의 게시 경로는
+심볼릭 링크로 유지하고, 학습기는 상태 파일과 각각의 체크섬을 직접 읽는다.
+
+기본 작업 경로는 사용자 홈 디렉터리의 `cmmt-six-direction-training`이다.
+인덱스, 검증 보고서, Ridge 초기값, 로그와 체크포인트가 이 경로 아래에 저장된다.
+스크립트의 `indexes`는 인덱스만 만든다. `prepare`는 전체 파일 검사와 방향별 Ridge 적합을
+수행하고 `launch-preflight.json`에 준비 상태를 기록한다. 두 명령 모두 CPU에서 실행한다.
+
+```sh
+export CMMT_REFERENCE_INDEX=/data/run_binding/raw_index.json
+scripts/six_direction_training.sh indexes
+scripts/six_direction_training.sh prepare
+# 본학습 시작 시 GPU 2장을 쓴다.
+scripts/six_direction_training.sh train tiny-to-large
+```
+
+`prepare`와 `train`에 방향을 생략하면 여섯 방향을 처리한다. 실행 방향 이름은 인덱스
+하위 디렉터리 이름과 같다. `train`을 다시 호출하면 완료된 방향을 건너뛰고 미완료
+방향의 `last.ckpt`가 있으면 같은 설정으로 재개한다.
+`CMMT_RUN_ROOT`로 별도 작업 경로를 지정할 수 있다.
+
 ## 데이터와 preflight
 
 입력은 1차 학습의 `cmmt.official_state_training_index.v1` 원본 `raw_index.json`이다.

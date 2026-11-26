@@ -5,7 +5,7 @@ from torch import nn
 
 from ..models._base import _LearnedStateTranslator
 from ..state_schema import StateSpec
-from .data import record_loader
+from .data import entry_files, record_loader
 from .statistics import Moments, solve, metrics, select_alpha
 from .storage import save_torch, sha256
 
@@ -76,7 +76,9 @@ def collect_statistics(entries, config, *, chunk_positions=16384):
 def fit_ridge(index, config, output):
     config.validate()
     output = Path(output)
-    if output.exists() or any(output.resolve().is_relative_to(Path(e['path']).parent) for e in index.entries):
+    resolved = output.resolve()
+    if output.exists() or any(resolved.is_relative_to(path.parent)
+                              for e in index.entries for path, _ in entry_files(e)):
         raise ValueError('ridge output must be new and outside original cache roots')
     train_spec, train = collect_statistics(index.role('train'), config)
     valid_spec, valid = collect_statistics(index.role('validation'), config)

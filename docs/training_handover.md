@@ -100,7 +100,7 @@ Earlier records showed that a lower state loss does not mean better tracking. Do
 
 ## 5. Known problems
 
-1. **Only Small -> Base+ can be trained on this branch.** `src/vos_memory_inspector/state_training/data.py` line 143 accepts only the pair `('sam2.1-small', 'sam2.1-base-plus')`. The change that lets an index carry its own `model_direction` exists as uncommitted work in the main checkout (branch `feat/split-model-state-cache`). The model itself has nothing tied to a pair, and stored Small, Base+ and Large states have the same shape.
+1. **Use split state indexes for other directions.** Legacy paired archives keep the Small -> Base+ contract. On gpu-server, [the six-direction workflow](state_training.md#gpu-server에서-6방향-학습) builds indexes over the published Tiny, Small, Base+ and Large states, using the original training and validation split.
 2. **The end-to-end fine-tuning code still uses the old classes.** `train_e2e.py` of the design review (`test14/code/review` on branch `test14-design-review` of `vos-memory-system`) builds the old models and starts from their weights. It must be ported to `ResidualMLPStateTranslator` and `TransformerStateTranslator` before it can run. In the earlier records this step mattered more than the choice of structure.
 3. **The J&F evaluators load old payloads.** They need to read `cmmt.stitched_translator.v1` (`ResidualMLPStateTranslator.from_payload`, `TransformerStateTranslator.from_payload`, or `translator_artifact.load_learned_translator`).
 4. **No old weight loads.** Everything saved before commit `d4ec72d` needs commit `913e35b` or `main`.

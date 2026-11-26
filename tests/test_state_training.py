@@ -362,3 +362,62 @@ def test_used_spatial_loss_keeps_pointer_training(sample_index, cpu_config, tmp_
                        tmp_path / 'used', options=dict(MLP_OPTIONS), allow_sample=True)
     assert history[-1]['train']['all']['records'] == 7
     assert history[-1]['training_objective'] > 0
+
+
+def test_split_index_preserves_direction_and_checks_both_state_files(tmp_path, make_state, cpu_config):
+    from vos_memory_inspector.state_training.data import OFFICIAL_SCHEMA, entry_files
+    from vos_memory_inspector.state_training.preflight import validate_readiness
+    from vos_memory_inspector.state_training.split_index import MODEL_IDS, prepare_indexes
+
+    root = tmp_path / 'states'
+    catalog = root / 'indexes' / 'catalog.json'
+    reference = tmp_path / 'official.json'
+    rows, entries = [], []
+    policy = dict(cache_mode='state_only')
+    for i, role in enumerate(('train', 'validation')):
+        state = make_state(torch.zeros(1, 1, 2, 64, 64, 64, dtype=torch.bfloat16),
+                           torch.ones(1, 1, 2, 256))
+        split = 'train' if role == 'train' else 'val'
+        case = dict(case_id=f'case{i}', dataset='LVOS v2', official_split=split,
+                    training_role=role, video_id=f'video{i}', object_id=0)
+        alignment = dict(case_id=case['case_id'], video_id=case['video_id'], object_id=0,
+                         prompt_runtime_index=0, switch_runtime_index=state.switch_frame,
+                         memory_policy=policy)
+        entry = dict(case=case, path=str(tmp_path / f'old-pair{i}.pt'), sha256='a' * 64, records=2,
+                     valid_indices=torch.nonzero(state.validity).tolist(),
+                     runtime_switch_frame=state.switch_frame, runtime_prompt_frame=0, memory_policy=policy)
+        row = dict(case=case, source_sha256=entry['sha256'], alignment=alignment, tiny_alignment=alignment)
+        for number, (name, model_id) in enumerate(MODEL_IDS.items(), start=1):
+            path = root / name / f'{i}.pt'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            canonical = state.with_continuous(spatial_memory=state.spatial_memory + number,
+                                              object_pointer=state.object_pointer * number,
+                                              presence_logits=state.presence_logits)
+            torch.save(dict(schema_version='cmmt.model_state.v1', model_id=model_id,
+                            case_id=case['case_id'], alignment=alignment, canonical_state=canonical), path)
+            Path(str(path) + '.sha256').write_text(sha256(path))
+            row[name] = str(path.relative_to(root))
+        rows.append(row)
+        entries.append(entry)
+
+    save_json(catalog, rows)
+    save_json(reference, dict(schema_version=OFFICIAL_SCHEMA, state='tensor_validated',
+                              identity=dict(expected_case_ids=['case0', 'case1']), entries=entries))
+    output = tmp_path / 'runs'
+    paths = prepare_indexes(reference, catalog, output)
+    assert len(paths) == 6
+    assert prepare_indexes(reference, catalog, output) == paths
+    index = load_index(paths['tiny-to-large'])
+    assert index.identity['model_direction'] == ['sam2.1-tiny', 'sam2.1-large']
+    report = inspect(index, cpu_config)
+    assert report['full_data_ready']
+    assert report['normalization']['scales'] == {'spatial': 4.0, 'pointer': 4.0}
+    validate_readiness(index, report)
+    dataset = RecordDataset(index.entries)
+    dataset[0]
+    target_path, _ = entry_files(index.entries[0])[1]
+    Path(str(target_path) + '.sha256').write_text('b' * 64)
+    with pytest.raises(ValueError, match='cached file changed'):
+        dataset[0]
+    with pytest.raises(ValueError, match='changed after preflight'):
+        validate_readiness(index, report)

@@ -15,7 +15,7 @@ from ..models.registry import build_translator
 from ..models.residual_mlp import ResidualMLPStateTranslator
 from ..models.transformer import TransformerStateTranslator
 from ..state_schema import StateSpec
-from .data import record_loader
+from .data import entry_files, record_loader
 from .determinism import configure_determinism
 from .metrics import Metrics
 from .policy import WarmupPlateau, ValidationStop, optimizer_groups, schedule
@@ -142,7 +142,8 @@ def train(index, config, name, output, *, options=None, ridge_path=None, device=
     # Outputs may never be placed in an original cache directory.
     if resume is not None and not Path(resume).is_file():
         raise FileNotFoundError(resume)
-    if any(output.resolve().is_relative_to(Path(e['path']).parent) for e in index.entries):
+    resolved = output.resolve()
+    if any(resolved.is_relative_to(path.parent) for e in index.entries for path, _ in entry_files(e)):
         raise ValueError('output must not be inside original cache roots')
     context = writer_lock(output) if rank == 0 else nullcontext()
     # Acquire the lock collectively, so peers do not proceed when it fails.
