@@ -172,7 +172,8 @@ def validate_readiness(index, report, *, roles=('train', 'validation'), allow_sa
     for entry in index.entries:
         receipt = files[entry['case']['case_id']]
         stamp = receipt['stamp']
-        if receipt['sha256'] != entry['sha256'] or len(stamp) != 2 or any(
+        expected_stamp_fields = 10 if entry['path'].endswith('.state-pair.json') else 2
+        if receipt['sha256'] != entry['sha256'] or len(stamp) != expected_stamp_fields or any(
             not isinstance(value, int) or value < 0 for value in stamp
         ):
             raise ValueError('preflight file hash/stamp mismatch')

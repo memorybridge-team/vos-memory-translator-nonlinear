@@ -13,12 +13,15 @@ from torch.utils.data import Dataset, DataLoader
 from ..state_schema import CanonicalState, StateSpec, validate_paired_state_contract
 from .storage import digest, sha256
 from .usage import MemoryPolicy, record_usage
+from ..model_state_transfer import INDEX_SCHEMA, MODEL_IDS, descriptor_stamp, load_descriptor
 
 OFFICIAL_SCHEMA = 'cmmt.official_state_training_index.v1'
 SAMPLE_SCHEMA = 'cmmt.state_training_sample_index.v1'
 
 
 def file_stamp(path):
+    if str(path).endswith('.state-pair.json'):
+        return descriptor_stamp(path)
     s = Path(path).stat()
     return (s.st_size, s.st_mtime_ns)
 
@@ -37,7 +40,7 @@ class TrainingIndex:
 def load_index(path, root_map=None, *, allow_sample=False):
     original = json.loads(Path(path).read_text())
     schema = original.get('schema_version')
-    official = schema == OFFICIAL_SCHEMA
+    official = schema in (OFFICIAL_SCHEMA, INDEX_SCHEMA)
     if not official and not (allow_sample and schema == SAMPLE_SCHEMA):
         raise ValueError('official training index required; sample indexes need explicit sample mode')
     if 'content_sha256' in original:
@@ -52,6 +55,13 @@ def load_index(path, root_map=None, *, allow_sample=False):
     videos = {'train': set(), 'validation': set()}
     for source in original['entries']:
         e = dict(source)
+        if schema == INDEX_SCHEMA:
+            direction = original.get('model_direction', {})
+            models = (direction.get('source_model_id'), direction.get('target_model_id'))
+            if any(m not in MODEL_IDS for m in models) or models[0] == models[1]:
+                raise ValueError('explicit model direction required')
+            if e.get('model_direction') != direction or not e['path'].endswith('.state-pair.json'):
+                raise ValueError('model direction or descriptor mismatch')
         case = e['case']
         role = case['training_role']
         if role not in videos or case['case_id'] in keys:
@@ -118,8 +128,11 @@ def load_pair(entry, *, expected_stamp=None, expected_spec=None):
     sidecar = Path(str(path) + '.sha256')
     if checksum != entry['sha256'] or sidecar_hash(sidecar) != checksum:
         raise ValueError('cache checksum mismatch')
-    with torch.serialization.safe_globals([CanonicalState, StateSpec]):
-        value = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
+    if str(path).endswith('.state-pair.json'):
+        value = load_descriptor(path, raw)
+    else:
+        with torch.serialization.safe_globals([CanonicalState, StateSpec]):
+            value = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
     if file_stamp(path) != before:
         raise ValueError('cache changed during read')
     if not isinstance(value, dict) or value.get('schema_version') != 'cmmt.prepared_handoff_case.v2':
@@ -140,7 +153,8 @@ def load_pair(entry, *, expected_stamp=None, expected_spec=None):
                 raise ValueError('nonfinite valid record')
     if md.get('cache_mode') != 'state_only':
         raise ValueError('state_only cache required')
-    if (md.get('source_model_id'), md.get('target_model_id')) != ('sam2.1-small', 'sam2.1-base-plus'):
+    direction = entry.get('model_direction', dict(source_model_id='sam2.1-small', target_model_id='sam2.1-base-plus'))
+    if (md.get('source_model_id'), md.get('target_model_id')) != (direction['source_model_id'], direction['target_model_id']):
         raise ValueError('cache model direction mismatch')
     if torch.nonzero(valid).tolist() != entry['valid_indices']:
         raise ValueError('index validity mismatch')
