@@ -148,10 +148,52 @@ class MemoryTranslator(nn.Module):
     activation or residual policy is imposed. forward retains autograd.
     """
 
-    def __init__(self, spatial_head: nn.Module, pointer_head: nn.Module):
+    def __init__(
+        self,
+        spatial_head: nn.Module | None = None,
+        pointer_head: nn.Module | None = None,
+        *,
+        state_translator: nn.Module | None = None,
+    ):
         super().__init__()
+        heads_provided = spatial_head is not None and pointer_head is not None
+        heads_absent = spatial_head is None and pointer_head is None
+        if (state_translator is None and not heads_provided) or (
+            state_translator is not None and not heads_absent
+        ):
+            raise ValueError(
+                "provide either spatial/pointer heads or one state_translator"
+            )
         self.spatial_head = spatial_head
         self.pointer_head = pointer_head
+        self.state_translator = state_translator
+
+    @classmethod
+    def from_state_translator(cls, translator: nn.Module) -> "MemoryTranslator":
+        """Adapt a trained state translator without dropping residual behavior."""
+        for method in ("translate_spatial", "translate_pointer"):
+            if not callable(getattr(translator, method, None)):
+                raise TypeError(f"state translator lacks {method}()")
+        if tuple(getattr(translator, "learned_components", ())) != (
+            "spatial_memory",
+            "object_pointer",
+        ):
+            raise ValueError(
+                "wire v1 state translator must learn spatial memory and object pointer only"
+            )
+        source_spec = getattr(translator, "source_spec", None)
+        target_spec = getattr(translator, "target_spec", None)
+        expected = (64, 256)
+        for label, spec in (("source", source_spec), ("target", target_spec)):
+            actual = (
+                getattr(spec, "feature_channels", None),
+                getattr(spec, "pointer_dim", None),
+            )
+            if actual != expected:
+                raise ValueError(
+                    f"{label} translator spec {actual} does not match wire v1 {expected}"
+                )
+        return cls(state_translator=translator)
 
     def forward(self, packet: MemoryPacket) -> MemoryPacket:
         packet.validate()
@@ -159,11 +201,29 @@ class MemoryTranslator(nn.Module):
         for records in packet.records:
             group = []
             for r in records:
-                def adapt(tensor, head):
-                    parameter = next(head.parameters(), None)
-                    return tensor if parameter is None else tensor.to(parameter)
-                f = self.spatial_head(adapt(r.maskmem_features.movedim(1, -1), self.spatial_head)).movedim(-1, 1)
-                p = self.pointer_head(adapt(r.obj_ptr, self.pointer_head))
+                if self.state_translator is not None:
+                    source_spec = self.state_translator.source_spec
+                    target_spec = self.state_translator.target_spec
+                    grid = tuple(r.maskmem_features.shape[-2:])
+                    if grid != (source_spec.height, source_spec.width) or grid != (
+                        target_spec.height,
+                        target_spec.width,
+                    ):
+                        raise ValueError(
+                            "packet grid does not match state translator source/target specs"
+                        )
+                    f = self.state_translator.translate_spatial(
+                        r.maskmem_features.movedim(1, -1)
+                    ).movedim(-1, 1)
+                    p = self.state_translator.translate_pointer(r.obj_ptr)
+                else:
+                    def adapt(tensor, head):
+                        parameter = next(head.parameters(), None)
+                        return tensor if parameter is None else tensor.to(parameter)
+                    f = self.spatial_head(
+                        adapt(r.maskmem_features.movedim(1, -1), self.spatial_head)
+                    ).movedim(-1, 1)
+                    p = self.pointer_head(adapt(r.obj_ptr, self.pointer_head))
                 if f.shape != r.maskmem_features.shape or p.shape != r.obj_ptr.shape:
                     raise ValueError("head changed the SAM 2 memory shape")
                 group.append(MemoryRecord(r.frame_idx, r.is_conditioning, f, p))

@@ -2,7 +2,9 @@
 
 **2026-09-21 API 개발:** Small→Base+ (검증용 Base+→Base+)의 최소 전송 인터페이스를
 [handoff API 문서](docs/handoff_api.md)에 추가했습니다. `maskmem_features`와 `obj_ptr`만
-학습 변환하며, MLP 구조는 교체 가능합니다. 아래 본문은 기존 연구 계획 기록입니다.
+학습 변환하며, residual MLP payload v2는 presence head를 제거했습니다. 학습된
+`ResidualMLPStateTranslator`는 API adapter를 통해 residual 의미를 보존한 채 연결합니다.
+아래 본문은 기존 연구 계획 기록입니다.
 
 이 저장소는 비디오를 처리하던 SAM 2.1 Tiny의 객체별 메모리를 nonlinear translator로 변환해, SAM 2.1 Base+가 과거 영상을 전부 다시 처리하지 않고 다음 프레임부터 분할을 이어갈 수 있는지 연구합니다.
 

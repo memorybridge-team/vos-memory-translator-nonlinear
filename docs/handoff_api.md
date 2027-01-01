@@ -38,7 +38,7 @@ from vos_memory_inspector.sam2_state import init_sam2_inference_state_without_wa
 # 동일 모델 검증 시 source도 Base+로 생성한다.
 request = export_source(source_state, current_frame_idx=t, reverse=False).to_bytes()
 
-# 예시일 뿐, 최종 MLP 구조/학습 가중치가 아니다. 각 실험 브랜치에서 교체한다.
+# 단독 head 연결은 신규 구조 실험용이다.
 translator = MemoryTranslator(
     nn.Sequential(nn.Linear(64, 128), nn.GELU(), nn.Linear(128, 64)),
     nn.Sequential(nn.Linear(256, 128), nn.GELU(), nn.Linear(128, 256)),
@@ -49,6 +49,24 @@ session = receive_target(target, fresh, response)
 for frame_idx, object_ids, masks in session.propagate():
     pass
 ```
+
+학습한 `ResidualMLPStateTranslator` checkpoint는 head를 직접 꺼는 대신
+residual을 포함하는 adapter로 연결한다.
+
+```python
+from vos_memory_inspector.translators import ResidualMLPStateTranslator
+
+payload = torch.load(artifact, map_location="cpu", weights_only=True)["residual_mlp"]
+trained = ResidualMLPStateTranslator.from_payload(payload).eval()
+translator = MemoryTranslator.from_state_translator(trained)
+response = translator.translate_bytes(request)
+```
+
+`ResidualMLPStateTranslator` v2는 Base+→Base+ 최소 전송 실험에 맞춰
+`spatial_memory`/`object_pointer`만 학습·직렬화한다. CanonicalState의
+`presence_logits`는 기존 경로 호환을 위해 값을 그대로 통과시키지만 wire v1에는
+넣지 않는다. 기존 translator payload v1은 spatial/pointer 가중치만 migration하고
+이전 presence head는 의도적으로 무시한다.
 
 Spatial head는 `[1,H,W,64] → [1,H,W,64]`, pointer head는 `[1,256] → [1,256]`의
 `nn.Module`이다. 깊이, activation, residual, normalization은 API가 강제하지 않는다.

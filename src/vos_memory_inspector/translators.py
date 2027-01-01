@@ -311,6 +311,11 @@ class RidgeDirectPresenceTranslator:
 
 class _LearnedStateTranslator(nn.Module):
     name = "learned"
+    learned_components = (
+        "spatial_memory",
+        "object_pointer",
+        "presence_logits",
+    )
 
     def __init__(self, source_spec: StateSpec, target_spec: StateSpec):
         super().__init__()
@@ -325,6 +330,14 @@ class _LearnedStateTranslator(nn.Module):
 
     def _presence_head(self, tensor: torch.Tensor) -> torch.Tensor:
         raise NotImplementedError
+
+    def translate_spatial(self, tensor: torch.Tensor) -> torch.Tensor:
+        """Translate a channel-last spatial tensor for a runtime adapter."""
+        return self._feature_head(tensor)
+
+    def translate_pointer(self, tensor: torch.Tensor) -> torch.Tensor:
+        """Translate an object-pointer tensor for a runtime adapter."""
+        return self._pointer_head(tensor)
 
     def forward(self, source: CanonicalState) -> CanonicalState:
         source.validate()
@@ -346,6 +359,16 @@ class _LearnedStateTranslator(nn.Module):
             translation_metadata={
                 "translator": self.name,
                 "grid_adapter": "bilinear",
+                "component_policy": {
+                    component: (
+                        "learned" if component in self.learned_components else "direct"
+                    )
+                    for component in (
+                        "spatial_memory",
+                        "object_pointer",
+                        "presence_logits",
+                    )
+                },
             },
         )
 
@@ -383,9 +406,15 @@ class LinearStateTranslator(_LearnedStateTranslator):
 
 
 class ResidualMLPStateTranslator(_LearnedStateTranslator):
-    """Separate two-layer MLP heads; identity residuals only when shapes match."""
+    """Residual MLPs for the two fields required by minimal transfer v1.
+
+    Presence logits remain in ``CanonicalState`` for compatibility with the
+    historical full-state pipeline, but are passed through and are neither
+    trained nor serialized.  The verified minimal wire API omits them.
+    """
 
     name = "residual_mlp"
+    learned_components = ("spatial_memory", "object_pointer")
 
     def __init__(
         self,
@@ -408,7 +437,6 @@ class ResidualMLPStateTranslator(_LearnedStateTranslator):
             nn.GELU(),
             nn.Linear(hidden_dim, target_spec.pointer_dim),
         )
-        self.presence = nn.Linear(1, 1)
         self.feature_residual = (
             source_spec.feature_channels == target_spec.feature_channels
             and source_spec.height == target_spec.height
@@ -433,19 +461,15 @@ class ResidualMLPStateTranslator(_LearnedStateTranslator):
         return output + calibrated if self.pointer_residual else output
 
     def _presence_head(self, tensor: torch.Tensor) -> torch.Tensor:
-        # Scalar presence always has equal input/output shape, so calibration is residual.
-        calibrated = tensor.to(
-            device=self.presence.weight.device,
-            dtype=self.presence.weight.dtype,
-        )
-        return self.presence(calibrated) + calibrated
+        return tensor.clone()
 
     def to_payload(self) -> dict[str, Any]:
         """Serialize architecture metadata with CPU weights for safe reuse."""
 
         return {
-            "schema_version": "cmmt.residual_mlp_translator.v1",
+            "schema_version": "cmmt.residual_mlp_translator.v2",
             "translator": self.name,
+            "continuous_fields": list(self.learned_components),
             "source_spec": self.source_spec.to_dict(),
             "target_spec": self.target_spec.to_dict(),
             "hidden_dim": self.hidden_dim,
@@ -456,8 +480,16 @@ class ResidualMLPStateTranslator(_LearnedStateTranslator):
 
     @classmethod
     def from_payload(cls, payload: Mapping[str, Any]) -> "ResidualMLPStateTranslator":
-        if payload.get("schema_version") != "cmmt.residual_mlp_translator.v1":
+        schema = payload.get("schema_version")
+        if schema not in {
+            "cmmt.residual_mlp_translator.v1",
+            "cmmt.residual_mlp_translator.v2",
+        }:
             raise ValueError("unsupported residual MLP translator payload")
+        if schema == "cmmt.residual_mlp_translator.v2" and payload.get(
+            "continuous_fields"
+        ) != list(cls.learned_components):
+            raise ValueError("unexpected residual MLP continuous fields")
         source_spec = StateSpec(**dict(payload["source_spec"]))
         target_spec = StateSpec(**dict(payload["target_spec"]))
         translator = cls(
@@ -468,7 +500,15 @@ class ResidualMLPStateTranslator(_LearnedStateTranslator):
         state_dict = payload.get("state_dict")
         if not isinstance(state_dict, Mapping):
             raise TypeError("residual MLP payload state_dict must be a mapping")
-        translator.load_state_dict(dict(state_dict), strict=True)
+        # v1 learned a presence calibrator.  The minimal-transfer experiment
+        # removed that field from the wire contract, so old presence weights
+        # are intentionally ignored while spatial/pointer weights migrate.
+        migrated = {
+            name: value
+            for name, value in state_dict.items()
+            if not name.startswith("presence.")
+        }
+        translator.load_state_dict(migrated, strict=True)
         translator.eval()
         return translator
 
@@ -537,7 +577,16 @@ class LearnedComponentPolicyTranslator:
         return self.learned.parameter_count()
 
 
-def state_mse_loss(prediction: CanonicalState, target: CanonicalState) -> torch.Tensor:
+def state_mse_loss(
+    prediction: CanonicalState,
+    target: CanonicalState,
+    *,
+    components: tuple[str, ...] = (
+        "spatial_memory",
+        "object_pointer",
+        "presence_logits",
+    ),
+) -> torch.Tensor:
     valid = _pair_guard(prediction, target)
     target_device = prediction.spatial_memory.device
     valid = valid.to(target_device)
@@ -551,7 +600,14 @@ def state_mse_loss(prediction: CanonicalState, target: CanonicalState) -> torch.
         (prediction.presence_logits - target.presence_logits.to(prediction.presence_logits.device))
         ** 2
     )[valid.to(prediction.presence_logits.device)].mean()
-    return spatial_loss + pointer_loss + presence_loss
+    losses = {
+        "spatial_memory": spatial_loss,
+        "object_pointer": pointer_loss,
+        "presence_logits": presence_loss,
+    }
+    if not components or any(component not in losses for component in components):
+        raise ValueError("unsupported or empty state-loss component selection")
+    return torch.stack([losses[component] for component in components]).sum()
 
 
 def fit_gradient_translator(
@@ -576,7 +632,14 @@ def fit_gradient_translator(
     for _ in range(epochs):
         optimizer.zero_grad(set_to_none=True)
         if spatial_samples_per_pair is None:
-            losses = [state_mse_loss(translator(source), target) for source, target in pair_list]
+            losses = [
+                state_mse_loss(
+                    translator(source),
+                    target,
+                    components=translator.learned_components,
+                )
+                for source, target in pair_list
+            ]
         else:
             losses = [
                 _sampled_state_mse_loss(
@@ -638,12 +701,19 @@ def _sampled_state_mse_loss(
             device=predicted_pointer.device, dtype=predicted_pointer.dtype
         ),
     )
-    source_presence = source.presence_logits[valid]
-    predicted_presence = translator._presence_head(source_presence)
-    presence_loss = F.mse_loss(
-        predicted_presence,
-        target.presence_logits[valid].to(
-            device=predicted_presence.device, dtype=predicted_presence.dtype
-        ),
-    )
-    return spatial_loss + pointer_loss + presence_loss
+    losses = {
+        "spatial_memory": spatial_loss,
+        "object_pointer": pointer_loss,
+    }
+    if "presence_logits" in translator.learned_components:
+        source_presence = source.presence_logits[valid]
+        predicted_presence = translator._presence_head(source_presence)
+        losses["presence_logits"] = F.mse_loss(
+            predicted_presence,
+            target.presence_logits[valid].to(
+                device=predicted_presence.device, dtype=predicted_presence.dtype
+            ),
+        )
+    return torch.stack(
+        [losses[component] for component in translator.learned_components]
+    ).sum()

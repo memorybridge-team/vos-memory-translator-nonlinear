@@ -14,6 +14,8 @@ except ImportError as exc:
 from vos_memory_inspector.handoff_api import (
     KINDS, MemoryPacket, MemoryRecord, MemoryTranslator, export_source, receive_target,
 )
+from vos_memory_inspector.state_schema import StateSpec
+from vos_memory_inspector.translators import ResidualMLPStateTranslator
 
 
 def fresh():
@@ -84,6 +86,28 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(out.object_ids, p.object_ids)
         self.assertEqual(out.current_frame_idx, p.current_frame_idx)
         self.assertEqual(out.records[0][0].frame_idx, p.records[0][0].frame_idx)
+
+    def test_residual_state_translator_adapter_preserves_full_head_semantics(self):
+        torch.manual_seed(4)
+        state_translator = ResidualMLPStateTranslator(
+            StateSpec(64, 2, 2, 256), StateSpec(64, 2, 2, 256), hidden_dim=9
+        )
+        p = packet()
+        adapted = MemoryTranslator.from_state_translator(state_translator)(p)
+        source_record = p.records[0][0]
+        expected_feature = state_translator.translate_spatial(
+            source_record.maskmem_features.movedim(1, -1)
+        ).movedim(-1, 1)
+        expected_pointer = state_translator.translate_pointer(source_record.obj_ptr)
+        self.assertTrue(torch.equal(adapted.records[0][0].maskmem_features,
+                                    expected_feature))
+        self.assertTrue(torch.equal(adapted.records[0][0].obj_ptr, expected_pointer))
+        self.assertFalse(torch.equal(
+            adapted.records[0][0].maskmem_features,
+            state_translator.feature(
+                source_record.maskmem_features.movedim(1, -1)
+            ).movedim(-1, 1),
+        ))
 
     def test_target_real_control_flow_and_direction(self):
         for reverse, current, expected in ((False, 2, [3, 4, 5]), (True, 3, [2, 1, 0]),

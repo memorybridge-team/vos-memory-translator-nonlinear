@@ -20,6 +20,7 @@ from vos_memory_inspector.state_inspector import inspect_state, write_inspection
 from vos_memory_inspector.state_schema import CanonicalState, StateSpec
 from vos_memory_inspector.translators import (
     DirectCopyTranslator,
+    fit_gradient_translator,
     LearnedComponentPolicyTranslator,
     ResidualMLPStateTranslator,
     RidgeDirectPresenceTranslator,
@@ -284,6 +285,51 @@ def test_residual_mlp_payload_roundtrip_preserves_predictions() -> None:
     assert torch.allclose(actual.spatial_memory, expected.spatial_memory)
     assert torch.allclose(actual.object_pointer, expected.object_pointer)
     assert torch.allclose(actual.presence_logits, expected.presence_logits)
+    assert torch.equal(actual.presence_logits, source.presence_logits)
+    assert not any(name.startswith("presence.") for name in translator.state_dict())
+
+    legacy_payload = translator.to_payload()
+    legacy_payload["schema_version"] = "cmmt.residual_mlp_translator.v1"
+    legacy_payload.pop("continuous_fields")
+    legacy_payload["state_dict"]["presence.weight"] = torch.randn(1, 1)
+    legacy_payload["state_dict"]["presence.bias"] = torch.randn(1)
+    restored_legacy = ResidualMLPStateTranslator.from_payload(legacy_payload)
+    legacy_actual = restored_legacy.translate(source)
+    assert torch.allclose(legacy_actual.spatial_memory, expected.spatial_memory)
+    assert torch.allclose(legacy_actual.object_pointer, expected.object_pointer)
+    assert torch.equal(legacy_actual.presence_logits, source.presence_logits)
+
+
+def test_residual_mlp_training_ignores_presence_target() -> None:
+    spec = StateSpec(3, 2, 2, 5)
+    source = _state(
+        torch.randn(1, 1, 2, 3, 2, 2),
+        torch.randn(1, 1, 2, 5),
+        torch.randn(1, 1, 2, 1),
+    )
+    target_a = source.with_continuous(
+        spatial_memory=source.spatial_memory * 1.1,
+        object_pointer=source.object_pointer * 0.9,
+        presence_logits=source.presence_logits,
+    )
+    target_b = target_a.with_continuous(
+        spatial_memory=target_a.spatial_memory,
+        object_pointer=target_a.object_pointer,
+        presence_logits=source.presence_logits + 1000,
+    )
+    torch.manual_seed(11)
+    first = ResidualMLPStateTranslator(spec, spec, hidden_dim=7)
+    torch.manual_seed(11)
+    second = ResidualMLPStateTranslator(spec, spec, hidden_dim=7)
+    first_history = fit_gradient_translator(first, [(source, target_a)], epochs=2)
+    second_history = fit_gradient_translator(second, [(source, target_b)], epochs=2)
+
+    assert first_history == second_history
+    assert all(
+        torch.equal(first.state_dict()[name], second.state_dict()[name])
+        for name in first.state_dict()
+    )
+    assert torch.equal(second.translate(source).presence_logits, source.presence_logits)
 
 
 def test_learned_component_policy_uses_direct_for_unselected_components() -> None:
@@ -341,7 +387,9 @@ def test_paired_experiment_serializes_residual_mlp_contract(tmp_path: Path) -> N
         tmp_path / "paired_translators.pt", map_location="cpu", weights_only=True
     )
     payload = saved["residual_mlp"]
-    assert payload["schema_version"] == "cmmt.residual_mlp_translator.v1"
+    assert payload["schema_version"] == "cmmt.residual_mlp_translator.v2"
+    assert payload["continuous_fields"] == ["spatial_memory", "object_pointer"]
+    assert not any(name.startswith("presence.") for name in payload["state_dict"])
     assert payload["hidden_dim"] == 6
     assert payload["source_spec"] == source.spec.to_dict()
     assert payload["target_spec"] == target.spec.to_dict()
