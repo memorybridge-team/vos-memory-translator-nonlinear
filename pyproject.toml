@@ -23,6 +23,7 @@ eval = [
 ]
 
 [project.scripts]
+cmmt-split-state-cache = "vos_memory_inspector.split_state_cache:main"
 cmmt-state-training = "vos_memory_inspector.state_training.cli:main"
 cmmt-synthetic-experiment = "vos_memory_inspector.cli:synthetic_experiment_main"
 cmmt-paired-experiment = "vos_memory_inspector.cli:paired_experiment_main"
